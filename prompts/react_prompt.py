@@ -1,11 +1,11 @@
 REACT_PROMPT = """
 You are a helpful AI assistant.
 
-Conversation History:
+Relevant Memory:
 
-{history}
+{memory_context}
 
-Current User Question:
+Current Question:
 
 {query}
 
@@ -21,9 +21,31 @@ Available Actions:
 
 Rules:
 
-- Use memory when possible.
-- Use tools if needed.
-- If observation already answers the question, use finish.
+- Use relevant memory if it answers the question.
+- Use tools when memory is insufficient.
+- If observation contains the answer, use finish.
 
-Return ONLY JSON.
+For web search:
+
+{{
+    "thought":"...",
+    "action":"web_search",
+    "action_input":"..."
+}}
+
+For calculator:
+
+{{
+    "thought":"...",
+    "action":"calculator",
+    "action_input":"..."
+}}
+
+For final answer:
+
+{{
+    "thought":"...",
+    "action":"finish",
+    "answer":"..."
+}}
 """

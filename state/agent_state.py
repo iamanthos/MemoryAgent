@@ -5,7 +5,7 @@ class AgentState(TypedDict, total=False):
 
     query: str
 
-    history: str
+    memory_context: str
 
     thought: str
 

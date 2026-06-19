@@ -1,6 +1,10 @@
 import json
 import os
 
+from utils.vector_store import (
+    save_vector
+)
+
 
 BASE_DIR = os.path.dirname(
     os.path.dirname(
@@ -8,9 +12,13 @@ BASE_DIR = os.path.dirname(
     )
 )
 
-MEMORY_FILE = os.path.join(
+MEMORY_DIR = os.path.join(
     BASE_DIR,
-    "memory",
+    "memory"
+)
+
+MEMORY_FILE = os.path.join(
+    MEMORY_DIR,
     "conversation.json"
 )
 
@@ -42,21 +50,23 @@ def save_memory(
     assistant
 ):
 
+    if not assistant:
+        return
+
+    if assistant.strip() == "":
+        return
+
     history = load_memory()
 
-    if assistant and assistant.strip():
-
-        history.append(
-            {
-                "user": user,
-                "assistant": assistant
-            }
-        )
+    history.append(
+        {
+            "user": user,
+            "assistant": assistant
+        }
+    )
 
     os.makedirs(
-        os.path.dirname(
-            MEMORY_FILE
-        ),
+        MEMORY_DIR,
         exist_ok=True
     )
 
@@ -69,8 +79,14 @@ def save_memory(
         json.dump(
             history,
             f,
-            indent=4
+            indent=4,
+            ensure_ascii=False
         )
+
+    save_vector(
+        user,
+        assistant
+    )
 
 
 def get_memory_text():
@@ -84,10 +100,9 @@ def get_memory_text():
 
     for item in history[-5:]:
 
-        text += f"""
-User: {item['user']}
-Assistant: {item['assistant']}
-
-"""
+        text += (
+            f"User: {item['user']}\n"
+            f"Assistant: {item['assistant']}\n\n"
+        )
 
     return text
