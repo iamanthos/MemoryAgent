@@ -6,28 +6,25 @@ def cosine_similarity(
     vec2
 ):
 
-    common = set(
-        vec1.keys()
-    ) & set(
-        vec2.keys()
-    )
-
     dot = sum(
-        vec1[word] * vec2[word]
-        for word in common
+        a * b
+        for a, b in zip(
+            vec1,
+            vec2
+        )
     )
 
     mag1 = math.sqrt(
         sum(
-            value * value
-            for value in vec1.values()
+            a * a
+            for a in vec1
         )
     )
 
     mag2 = math.sqrt(
         sum(
-            value * value
-            for value in vec2.values()
+            b * b
+            for b in vec2
         )
     )
 

@@ -1,31 +1,16 @@
-import re
+from sentence_transformers import (
+    SentenceTransformer
+)
 
-
-def tokenize(text):
-
-    text = text.lower()
-
-    words = re.findall(
-        r"\b\w+\b",
-        text
-    )
-
-    return words
+model = SentenceTransformer(
+    "all-MiniLM-L6-v2"
+)
 
 
 def create_embedding(text):
 
-    words = tokenize(text)
+    vector = model.encode(
+        text
+    )
 
-    vector = {}
-
-    for word in words:
-
-        vector[word] = (
-            vector.get(
-                word,
-                0
-            ) + 1
-        )
-
-    return vector
+    return vector.tolist()

@@ -38,5 +38,21 @@
     {
         "user": "who created it?",
         "assistant": "The founders of NVIDIA are Jensen Huang, Chris Malachowsky, and Curtis Priem."
+    },
+    {
+        "user": "who is the founder of chatGPT?",
+        "assistant": "The founder of ChatGPT is Sam Altman, who is also the CEO of OpenAI."
+    },
+    {
+        "user": "who is the investor for the company?",
+        "assistant": "The investors for OpenAI include Glynn Capital, Fidelity Investments, and 85 other investors. OpenAI has raised a total funding of $180B over 15 rounds."
+    },
+    {
+        "user": "who is the rival of ceo?",
+        "assistant": "The rival of Sam Altman, the CEO of OpenAI, is Dario Amodei, the CEO of Anthropic."
+    },
+    {
+        "user": "who created the company?",
+        "assistant": "The company OpenAI was created by Sam Altman, who is also the CEO of OpenAI."
     }
 ]
